@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Un Universo para Enderlin 🌌🌹</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #05070a;
+      overflow: hidden;
+      font-family: 'Georgia', serif;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    /* Fondo de espacio profundo con estrellas */
+    .space-background {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 50% 50%, #1a0f1a 0%, #05070a 90%);
+      z-index: 1;
+    }
+
+    canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+    }
+
+    /* Pantalla inicial */
+    .intro-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #05070a;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: opacity 1.2s ease;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .intro-star {
+      font-size: 2rem;
+      color: #fff;
+      text-shadow: 0 0 15px #fff, 0 0 30px #ff4d4d;
+      margin-bottom: 25px;
+      animation: pulseStar 2s infinite alternate;
+    }
+
+    @keyframes pulseStar {
+      0% { transform: scale(1); opacity: 0.8; }
+      100% { transform: scale(1.15); opacity: 1; }
+    }
+
+    .intro-top-text {
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+      color: #b0b0b0;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
+
+    .intro-title {
+      font-size: 3.5rem;
+      font-style: italic;
+      margin-bottom: 20px;
+      font-weight: normal;
+      text-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+    }
+
+    .intro-subtitle {
+      font-size: 1.15rem;
+      font-style: italic;
+      color: #cccccc;
+      margin-bottom: 50px;
+    }
+
+    .start-btn {
+      background: transparent;
+      border: none;
+      color: #cccccc;
+      font-family: 'Georgia', serif;
+      font-size: 1rem;
+      font-style: italic;
+      cursor: pointer;
+      letter-spacing: 1px;
+      transition: color 0.3s, text-shadow 0.3s;
+    }
+
+    .start-btn:hover {
+      color: #fff;
+      text-shadow: 0 0 10px #ff4d4d;
+    }
+
+    /* Escena central de la rosa sin fondo y animada */
+    .rose-scene {
+      position: absolute;
+      top: 36%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      z-index: 5;
+      display: none;
+      pointer-events: none;
+    }
+
+    .rose-scene.visible {
+      display: block;
+    }
+
+    /* Truco CSS con mix-blend-mode para eliminar por completo cualquier rastro de fondo blanco */
+    .exact-rose-img {
+      width: 260px;
+      max-width: 75vw;
+      mix-blend-mode: screen;
+      filter: drop-shadow(0 0 25px rgba(255, 77, 90, 0.4));
+      animation: floatAndPulse 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatAndPulse {
+      0% { transform: translateY(0px) scale(1); }
+      100% { transform: translateY(-12px) scale(1.04); }
+    }
+
+    /* Textos interactivos secuenciales */
+    .content-box {
+      position: absolute;
+      bottom: 12%;
+      width: 85%;
+      text-align: center;
+      z-index: 10;
+    }
+
+    .message {
+      font-size: 1.45rem;
+      font-style: italic;
+      margin-bottom: 20px;
+      text-shadow: 0 0 12px rgba(255, 255, 255, 0.9);
+      opacity: 0;
+      transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+      position: absolute;
+      width: 100%;
+      left: 0;
+      transform: translateY(10px);
+    }
+
+    .message.active {
+      opacity: 1;
+      transform: translateY(0);
+      position: relative;
+    }
+
+    /* Botón de continuar */
+    .next-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: #fff;
+      padding: 10px 28px;
+      font-size: 0.95rem;
+      border-radius: 25px;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: all 0.3s ease;
+      margin-top: 15px;
+      letter-spacing: 1px;
+    }
+
+    .next-btn:hover {
+      background: rgba(255, 77, 77, 0.25);
+      border-color: #ff4d4d;
+      box-shadow: 0 0 20px rgba(255, 77, 77, 0.6);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Pantalla inicial -->
+  <div class="intro-screen" id="introScreen">
+    <div class="intro-star">✦</div>
+    <div class="intro-top-text">ENTRE MILLONES DE ESTRELLAS</div>
+    <div class="intro-title">Enderlin...</div>
+    <div class="intro-subtitle">Encontré algo en el universo que quería mostrarte.</div>
+    <button class="start-btn" onclick="startExperience()">Descubrir ✧</button>
+  </div>
+
+  <div class="space-background"></div>
+  <canvas id="universeCanvas"></canvas>
+
+  <!-- Imagen de la rosa limpia sin fondo y con animación -->
+  <div class="rose-scene" id="roseScene">
+    <img src="https://images.unsplash.com/photo-1559563362-c667ba5f5480?q=80&w=600&auto=format&fit=crop" alt="Rosa especial" class="exact-rose-img">
+  </div>
+
+  <div class="content-box">
+    <div class="message active">Dicen que hay millones de estrellas en todo el universo...</div>
+    <div class="message">pero viajé a través de él y encontré algo mucho más hermoso.</div>
+    <div class="message">Una rosa especial preparada solo para ti, Enderlin. 🌹</div>
+    <div class="message">Porque ninguna estrella brilla tanto como tú en mi vida. Te quiero por siempre. ✨</div>
+    <button class="next-btn" onclick="nextMessage()">Continuar 🤍</button>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('universeCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    // Simulación del viaje por estrellas
+    let stars = [];
+    const numStars = 400;
+
+    for (let i = 0; i < numStars; i++) {
+      stars.push({
+        x: (Math.random() - 0.5) * width * 2,
+        y: (Math.random() - 0.5) * height * 2,
+        z: Math.random() * width,
+        size: Math.random() * 1.5
+      });
+    }
+
+    function animateStars() {
+      ctx.fillStyle = 'rgba(5, 7, 10, 0.25)';
+      ctx.fillRect(0, 0, width, height);
+
+      const cx = width / 2;
+      const cy = height / 2;
+
+      stars.forEach(s => {
+        s.z -= 2;
+        if (s.z <= 0) {
+          s.z = width;
+          s.x = (Math.random() - 0.5) * width * 2;
+          s.y = (Math.random() - 0.5) * height * 2;
+        }
+
+        const k = 250 / s.z;
+        const px = s.x * k + cx;
+        const py = s.y * k + cy;
+
+        if (px >= 0 && px <= width && py >= 0 && py <= height) {
+          const pSize = Math.max(1, (1 - s.z / width) * 3 * s.size);
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(px, py, pSize, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+
+      requestAnimationFrame(animateStars);
+    }
+
+    animateStars();
+
+    // Iniciar experiencia y mostrar la rosa
+    function startExperience() {
+      const intro = document.getElementById('introScreen');
+      intro.style.opacity = '0';
+      setTimeout(() => { 
+        intro.style.display = 'none'; 
+        document.getElementById('roseScene').classList.add('visible');
+      }, 1000);
+    }
+
+    // Control de secuencia de mensajes
+    let currentMsg = 0;
+    const messages = document.querySelectorAll('.message');
+
+    function nextMessage() {
+      messages[currentMsg].classList.remove('active');
+      currentMsg = (currentMsg + 1) % messages.length;
+      messages[currentMsg].classList.add('active');
+    }
+  </script>
+</body>
+</html>
